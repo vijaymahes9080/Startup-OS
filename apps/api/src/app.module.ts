@@ -11,6 +11,7 @@ import { IntelligenceModule } from './modules/intelligence/intelligence.module.j
 import { AuthModule } from './modules/auth/auth.module.js';
 import { StartupsModule } from './modules/startups/startups.module.js';
 import { TeamModule } from './modules/team/team.module.js';
+import { DeckModule } from './modules/deck/deck.module.js';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { TeamModule } from './modules/team/team.module.js';
     AuthModule,
     StartupsModule,
     TeamModule,
+    DeckModule,
   ],
 })
 export class AppModule {}
