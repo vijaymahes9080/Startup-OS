@@ -13,7 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import { BrainCircuit, CheckCircle2, RefreshCw, Zap } from 'lucide-react';
+import { BrainCircuit, RefreshCw, Zap } from 'lucide-react';
 import { useToast } from '@/components/ui/toast';
 
 const order: HealthDimension[] = [

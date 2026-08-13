@@ -4,9 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/components/ui/toast';
-import { ArrowRight, Check, Compass, Handshake, Rocket, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Check, Handshake, Sparkles } from 'lucide-react';
 
 const STAGES = ['Idea', 'Validation', 'MVP', 'Launch', 'Funding'];
 

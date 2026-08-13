@@ -67,6 +67,20 @@ graph TD
 
 ---
 
+## 🌐 GitHub Pages Deployment
+
+This project includes automated continuous deployment to **GitHub Pages** via GitHub Actions ([`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)).
+
+### How to Enable GitHub Pages:
+1. Go to your repository on GitHub: `https://github.com/<username>/<repo>`
+2. Open **Settings** ⚙️ → **Pages** (in the sidebar).
+3. Under **Build and deployment**:
+   - **Source**: Select **GitHub Actions** from the dropdown menu.
+4. Push any commit to `main` (or run the workflow manually under **Actions** → **Deploy to GitHub Pages** → **Run workflow**).
+5. GitHub Actions will automatically build the web app and publish your live site!
+
+---
+
 ## ⚡ Quick Start
 
 ```bash

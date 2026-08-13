@@ -7,7 +7,6 @@ import {
   Crosshair,
   LineChart,
   Rocket,
-  ShieldAlert,
   Sparkles,
   Users,
 } from 'lucide-react';

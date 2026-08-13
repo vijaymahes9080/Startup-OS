@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useStartup } from '@/lib/startup';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/components/ui/toast';
-import { ChevronLeft, ChevronRight, Copy, Download, Presentation, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Copy, Download, Presentation } from 'lucide-react';
 
 interface Slide {
   number: number;
@@ -91,7 +91,6 @@ const DEFAULT_SLIDES: Slide[] = [
 export function InvestorDeck() {
   const { current } = useStartup();
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [loading, setLoading] = useState(false);
   const { toast } = useToast();
 
   const slide = DEFAULT_SLIDES[currentSlide];
