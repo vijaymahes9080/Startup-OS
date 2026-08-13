@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { StartupProvider, useStartup } from '@/lib/startup';
+import { ToastProvider } from '@/components/ui/toast';
 import { Dashboard } from '@/pages/Dashboard';
 import { IdeaValidator } from '@/pages/IdeaValidator';
 import { CompetitorIntelligence } from '@/pages/CompetitorIntelligence';
@@ -137,10 +138,12 @@ function Shell() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <StartupProvider>
-        <Shell />
-      </StartupProvider>
-    </AuthProvider>
+    <ToastProvider>
+      <AuthProvider>
+        <StartupProvider>
+          <Shell />
+        </StartupProvider>
+      </AuthProvider>
+    </ToastProvider>
   );
 }
