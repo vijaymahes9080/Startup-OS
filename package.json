@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Startup OS - the AI-powered operating system for building a startup from idea to investment.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "workspaces": [
     "apps/*",
     "packages/*"

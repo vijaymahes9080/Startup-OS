@@ -97,3 +97,10 @@ docs/              Vision & Architecture documentation
 .github/workflows/ GitHub Actions CI Pipeline
 ```
 
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
+
