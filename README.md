@@ -30,6 +30,19 @@ graph TD
 
 ---
 
+## 🖼️ Interface Showcase
+
+### 📊 Founder Command Center & Startup Health Score
+![Startup OS Command Center Dashboard](docs/assets/dashboard_preview.png)
+
+### 💡 AI Idea Validator & Missing Evidence Detector
+![Idea Validator UI](docs/assets/idea_validator_preview.png)
+
+### 📊 12-Slide AI Pitch Deck Generator
+![Investor Pitch Deck UI](docs/assets/investor_deck_preview.png)
+
+---
+
 ## ✨ AI Modules & Capabilities
 
 | Module | Status | Description |
