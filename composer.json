@@ -1,0 +1,13 @@
+{
+    "name": "vijaymahes9080/startup-os",
+    "description": "Startup OS",
+    "type": "project",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Vijay Mahes",
+            "email": "Vijaypradhap2004@gmail.com"
+        }
+    ],
+    "require": {}
+}
