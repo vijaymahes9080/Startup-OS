@@ -4,6 +4,7 @@ import { CompetitorAgent } from './competitor.agent.js';
 import { MvpAgent } from './mvp.agent.js';
 import { FinanceAgent } from './finance.agent.js';
 import { IntelligenceAgent } from './intelligence.agent.js';
+import { PitchDeckAgent } from './pitch-deck.agent.js';
 
 export * from '../types.js';
 export * from '../llm.js';
@@ -13,6 +14,7 @@ export { CompetitorAgent } from './competitor.agent.js';
 export { MvpAgent } from './mvp.agent.js';
 export { FinanceAgent } from './finance.agent.js';
 export { IntelligenceAgent } from './intelligence.agent.js';
+export { PitchDeckAgent } from './pitch-deck.agent.js';
 
 export function createDefaultOrchestrator(): Orchestrator {
   const orchestrator = new Orchestrator();
@@ -21,5 +23,6 @@ export function createDefaultOrchestrator(): Orchestrator {
   orchestrator.register(new MvpAgent());
   orchestrator.register(new FinanceAgent());
   orchestrator.register(new IntelligenceAgent());
+  orchestrator.register(new PitchDeckAgent());
   return orchestrator;
 }
