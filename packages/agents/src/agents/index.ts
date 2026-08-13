@@ -1,0 +1,25 @@
+import { Orchestrator } from '../orchestrator.js';
+import { IdeaAgent } from './idea.agent.js';
+import { CompetitorAgent } from './competitor.agent.js';
+import { MvpAgent } from './mvp.agent.js';
+import { FinanceAgent } from './finance.agent.js';
+import { IntelligenceAgent } from './intelligence.agent.js';
+
+export * from '../types.js';
+export * from '../llm.js';
+export * from '../orchestrator.js';
+export { IdeaAgent } from './idea.agent.js';
+export { CompetitorAgent } from './competitor.agent.js';
+export { MvpAgent } from './mvp.agent.js';
+export { FinanceAgent } from './finance.agent.js';
+export { IntelligenceAgent } from './intelligence.agent.js';
+
+export function createDefaultOrchestrator(): Orchestrator {
+  const orchestrator = new Orchestrator();
+  orchestrator.register(new IdeaAgent());
+  orchestrator.register(new CompetitorAgent());
+  orchestrator.register(new MvpAgent());
+  orchestrator.register(new FinanceAgent());
+  orchestrator.register(new IntelligenceAgent());
+  return orchestrator;
+}

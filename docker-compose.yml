@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: startupos-postgres
+    environment:
+      POSTGRES_USER: startupos
+      POSTGRES_PASSWORD: startupos
+      POSTGRES_DB: startupos
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: startupos-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:

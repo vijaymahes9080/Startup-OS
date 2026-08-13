@@ -1,0 +1,26 @@
+{
+  "name": "startup-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Startup OS - the AI-powered operating system for building a startup from idea to investment.",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @startup-os/api\" \"npm run dev -w @startup-os/web\"",
+    "dev:web": "npm run dev -w @startup-os/web",
+    "dev:api": "npm run dev -w @startup-os/api",
+    "build": "npm run build -w @startup-os/shared -w @startup-os/agents -w @startup-os/api -w @startup-os/web",
+    "typecheck": "npm run build -w @startup-os/shared && npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
