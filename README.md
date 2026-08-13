@@ -1,64 +1,99 @@
 # 🚀 Startup OS
 
-**The operating system for building a startup from idea to investment.**
+**The AI-powered Operating System for building startups from Idea to Series A investment.**
 
-Startup OS is an AI-powered workspace that guides a founder through
-**idea → validation → MVP → launch → funding → growth**, ending every cycle with a
-**Startup Health Score** and a **Next Best Action**.
+Startup OS guides founders through **Idea Validation → Competitor Analysis → MVP Roadmap → Financial Projections → Investor Deck → Funding**, continuously computing a **Startup Health Score** (0–100) and actionable **Next Best Action**.
 
-> Full product vision: [`docs/vision.md`](docs/vision.md) · Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+> 📖 **Documentation**: [`docs/vision.md`](docs/vision.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/API.md`](docs/API.md)
 
-## Core modules
+---
 
-1. **Idea Validator** — scores an idea, lists risks, and — most importantly — tells
-   the founder what evidence is still missing.
-2. **Competitor Intelligence** — competitor matrix (pricing / features / target) + AI
-   gap detection.
-3. **MVP Planner** — must-have MVP features vs. V1/V2, roadmap, stack, schema, user
-   stories, effort estimates.
-4. **Financial Forecast** — MRR/ARR, burn rate, runway, break-even, CAC/LTV, with
-   best/expected/worst scenarios.
-5. **Investor Deck** — 12-slide deck generated from the startup's own data.
-6. **Team Management** — members, roles, tasks, projects, deadlines, permissions.
-7. **Startup Intelligence Engine** ⭐ — continuous analysis → Health Score → next best action.
+## 📐 System Architecture
 
-## Stack
+```mermaid
+graph TD
+    User([Founder / User]) -->|React + Vite + Tailwind| WebApp[apps/web]
+    WebApp -->|REST API / JSON| API[apps/api NestJS]
+    API -->|Prisma ORM| Postgres[(PostgreSQL DB)]
+    API -->|Cache / Queues| Redis[(Redis)]
+    API -->|Agent Orchestrator| Agents[packages/agents]
+    
+    subgraph AI Agents Suite
+        Agents --> IdeaAgent[IdeaValidator Agent]
+        Agents --> IntelAgent[Intelligence Health Agent]
+        Agents --> DeckAgent[PitchDeck Agent]
+        Agents --> PitchEmailAgent[PitchEmail Agent]
+        Agents --> MarketAgent[MarketResearch Agent]
+        Agents --> RiskAgent[RiskScorer Agent]
+    end
+```
 
-| Layer      | Tech |
-| ---------- | ---- |
-| Frontend   | React + Vite, TypeScript, Tailwind CSS, shadcn/ui, Recharts |
-| Backend    | NestJS (Node.js), PostgreSQL, Redis |
-| AI         | OpenAI-compatible LLM client, agent orchestration, RAG (future: pgvector) |
-| Infra      | Docker Compose, npm workspaces, GitHub Actions (TBD) |
+---
 
-## Quick start
+## ✨ AI Modules & Capabilities
+
+| Module | Status | Description |
+|--------|--------|-------------|
+| 💡 **Idea Validator** | ✅ Live | Scores idea feasibility, uniqueness, and lists missing validation evidence. |
+| 🎯 **Competitor Intelligence** | ✅ Live | Builds competitor feature matrix, pricing comparison, and market gap analysis. |
+| 🚀 **MVP Planner** | ✅ Live | Classifies must-have features vs V1/V2 roadmap, technical stack, and estimates. |
+| 📈 **Financial Forecast** | ✅ Live | 12-month MRR/ARR, burn rate, runway, CAC/LTV, with Best/Expected/Worst cases. |
+| 📊 **Startup Health Score** | ✅ Live | 7-vector radar analysis (Problem, Market, Product, Competition, Revenue, Team, Finance). |
+| 📊 **12-Slide Investor Deck** | ✅ Live | AI pitch deck generator with PDF export & copy-to-clipboard. |
+| ✉️ **Pitch Email Generator** | ✅ Live | Investor outreach email drafts with tone presets (Formal, Conversational, Bold). |
+| 🧭 **Founder Onboarding** | ✅ Live | Guided 4-step startup setup wizard for new founders. |
+
+---
+
+## 🛠️ Stack & Technologies
+
+- **Frontend**: React 18, Vite, TypeScript, Tailwind CSS, shadcn/ui, Recharts, Lucide Icons
+- **Backend**: NestJS (Node.js 20+), Prisma ORM, PostgreSQL, Redis
+- **AI Engine**: Modular Agent Orchestrator, LLM JSON parser, offline deterministic mock fallbacks
+- **DevOps**: Docker Compose, GitHub Actions CI, npm workspaces monorepo
+
+---
+
+## ⚡ Quick Start
 
 ```bash
-npm install                # install all workspaces
-docker compose up -d       # Postgres + Redis
-cp .env.example .env       # configure LLM provider (local models work out of the box)
-npm run dev                # API on :4000, web on :5173
+# 1. Install all monorepo workspace dependencies
+npm install
+
+# 2. Start PostgreSQL & Redis databases via Docker
+docker compose up -d
+
+# 3. Setup environment variables (works offline by default!)
+cp .env.example .env
+
+# 4. Start API (:4000) and Web Client (:5173) concurrently
+npm run dev
 ```
 
-Without an LLM API key the agents return deterministic mock data, so the whole
-stack runs offline.
+---
 
-## Scripts
+## 📜 Available Scripts
 
-```bash
-npm run dev          # api + web concurrently
-npm run dev:web      # web only
-npm run dev:api      # api only
-npm run build        # build all workspaces in dependency order
-npm run typecheck    # TS typecheck everywhere
+| Command | Action |
+|---------|--------|
+| `npm run dev` | Start both `@startup-os/api` and `@startup-os/web` concurrently |
+| `npm run dev:web` | Start frontend React application only |
+| `npm run dev:api` | Start NestJS backend API server only |
+| `npm run build` | Build all monorepo packages in dependency order |
+| `npm run typecheck` | Run TypeScript typechecking across all workspaces |
+| `npm run lint` | Run ESLint across all workspaces |
+| `npm run test` | Run unit tests across all workspaces |
+
+---
+
+## 📁 Repository Layout
+
+```
+apps/web           Founder Dashboard UI (React + Vite)
+apps/api           NestJS API Server & Domain Controllers
+packages/shared    Shared TypeScript Interfaces & DTOs
+packages/agents    AI Agent Orchestration & Agent Suite
+docs/              Vision & Architecture documentation
+.github/workflows/ GitHub Actions CI Pipeline
 ```
 
-## Repo layout
-
-```
-apps/web       Founder dashboard (React)
-apps/api       NestJS API (domain modules, agents wiring)
-packages/shared  Shared types & DTOs
-packages/agents  AI orchestration layer
-docs           vision.md + ARCHITECTURE.md
-```
