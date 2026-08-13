@@ -26,6 +26,7 @@ import { FinancialForecast } from '@/pages/FinancialForecast';
 import { HealthScore } from '@/pages/HealthScore';
 import { InvestorDeck } from '@/pages/InvestorDeck';
 import { PitchEmail } from '@/pages/PitchEmail';
+import { Onboarding } from '@/pages/Onboarding';
 import { Team } from '@/pages/Team';
 import { Login } from '@/pages/Login';
 
@@ -135,6 +136,7 @@ function Shell() {
             <Route path="/finance" element={<FinancialForecast />} />
             <Route path="/deck" element={<InvestorDeck />} />
             <Route path="/pitch-email" element={<PitchEmail />} />
+            <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/health" element={<HealthScore />} />
             <Route path="/team" element={<Team />} />
           </Routes>
