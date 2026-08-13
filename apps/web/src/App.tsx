@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   LineChart,
   LogOut,
+  Mail,
   Presentation,
   Rocket,
   Users,
@@ -24,6 +25,7 @@ import { MvpPlanner } from '@/pages/MvpPlanner';
 import { FinancialForecast } from '@/pages/FinancialForecast';
 import { HealthScore } from '@/pages/HealthScore';
 import { InvestorDeck } from '@/pages/InvestorDeck';
+import { PitchEmail } from '@/pages/PitchEmail';
 import { Team } from '@/pages/Team';
 import { Login } from '@/pages/Login';
 
@@ -34,6 +36,7 @@ const nav = [
   { to: '/mvp', label: 'MVP Planner', icon: Rocket },
   { to: '/finance', label: 'Financials', icon: LineChart },
   { to: '/deck', label: 'Investor Deck', icon: Presentation, hot: true },
+  { to: '/pitch-email', label: 'Pitch Email', icon: Mail },
   { to: '/health', label: 'Health Score', icon: BrainCircuit, hot: true },
   { to: '/team', label: 'Team', icon: Users },
 ];
@@ -131,6 +134,7 @@ function Shell() {
             <Route path="/mvp" element={<MvpPlanner />} />
             <Route path="/finance" element={<FinancialForecast />} />
             <Route path="/deck" element={<InvestorDeck />} />
+            <Route path="/pitch-email" element={<PitchEmail />} />
             <Route path="/health" element={<HealthScore />} />
             <Route path="/team" element={<Team />} />
           </Routes>
