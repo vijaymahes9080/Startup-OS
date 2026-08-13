@@ -12,6 +12,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { StartupsModule } from './modules/startups/startups.module.js';
 import { TeamModule } from './modules/team/team.module.js';
 import { DeckModule } from './modules/deck/deck.module.js';
+import { PitchEmailModule } from './modules/pitch/pitch-email.module.js';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { DeckModule } from './modules/deck/deck.module.js';
     StartupsModule,
     TeamModule,
     DeckModule,
+    PitchEmailModule,
   ],
 })
 export class AppModule {}
