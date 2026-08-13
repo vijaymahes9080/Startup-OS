@@ -15,10 +15,12 @@
     "build": "npm run build -w @startup-os/shared -w @startup-os/agents -w @startup-os/api -w @startup-os/web",
     "typecheck": "npm run build -w @startup-os/shared && npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present",
+    "deploy:pages": "npm run build -w @startup-os/shared && npm run build -w @startup-os/web && gh-pages -d apps/web/dist"
   },
   "devDependencies": {
-    "concurrently": "^9.1.0"
+    "concurrently": "^9.1.0",
+    "gh-pages": "^6.1.1"
   },
   "engines": {
     "node": ">=20"
