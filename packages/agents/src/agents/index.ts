@@ -7,6 +7,7 @@ import { IntelligenceAgent } from './intelligence.agent.js';
 import { PitchDeckAgent } from './pitch-deck.agent.js';
 import { PitchEmailAgent } from './pitch-email.agent.js';
 import { MarketResearchAgent } from './market-research.agent.js';
+import { RiskScorerAgent } from './risk-scorer.agent.js';
 
 export * from '../types.js';
 export * from '../llm.js';
@@ -19,6 +20,7 @@ export { IntelligenceAgent } from './intelligence.agent.js';
 export { PitchDeckAgent } from './pitch-deck.agent.js';
 export { PitchEmailAgent } from './pitch-email.agent.js';
 export { MarketResearchAgent } from './market-research.agent.js';
+export { RiskScorerAgent } from './risk-scorer.agent.js';
 
 export function createDefaultOrchestrator(): Orchestrator {
   const orchestrator = new Orchestrator();
@@ -30,5 +32,6 @@ export function createDefaultOrchestrator(): Orchestrator {
   orchestrator.register(new PitchDeckAgent());
   orchestrator.register(new PitchEmailAgent());
   orchestrator.register(new MarketResearchAgent());
+  orchestrator.register(new RiskScorerAgent());
   return orchestrator;
 }
