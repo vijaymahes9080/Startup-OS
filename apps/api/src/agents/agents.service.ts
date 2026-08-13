@@ -28,7 +28,7 @@ export class AgentsService {
     }
   }
 
-  context(startup?: Startup): AgentContext {
+  context(startup?: Partial<Startup> & { idea?: string }): AgentContext {
     return {
       llm: this.llm,
       startup,

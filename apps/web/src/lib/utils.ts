@@ -7,14 +7,31 @@ export function cn(...inputs: ClassValue[]): string {
 
 export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000/api';
 
-export async function api<T>(path: string, body?: unknown): Promise<T> {
+export interface ApiOptions {
+  method?: string;
+  body?: unknown;
+}
+
+export async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {
+  const method = options.method ?? (options.body !== undefined ? 'POST' : 'GET');
+  const token = localStorage.getItem('sos_token');
   const res = await fetch(`${API_URL}${path}`, {
-    method: body ? 'POST' : 'GET',
-    headers: body ? { 'Content-Type': 'application/json' } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
+    method,
+    headers: {
+      ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
   });
   if (!res.ok) {
-    throw new Error(`API ${path} failed: ${res.status}`);
+    let detail = '';
+    try {
+      const err = (await res.json()) as { message?: string | string[] };
+      detail = Array.isArray(err.message) ? err.message.join(', ') : (err.message ?? '');
+    } catch {
+      /* non-JSON error body */
+    }
+    throw new Error(detail || `API ${path} failed: ${res.status}`);
   }
   return res.json() as Promise<T>;
 }

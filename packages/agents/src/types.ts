@@ -3,7 +3,7 @@ import type { Startup } from '@startup-os/shared';
 
 export interface AgentContext {
   llm: LlmClient;
-  startup?: Startup & { idea?: string };
+  startup?: Partial<Startup> & { idea?: string };
   log?: (msg: string) => void;
 }
 

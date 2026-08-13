@@ -1,22 +1,29 @@
 import { useState } from 'react';
 import type { CompetitorIntelligenceResult } from '@startup-os/shared';
 import { api } from '@/lib/utils';
+import { useStartup } from '@/lib/startup';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 
 export function CompetitorIntelligence() {
-  const [idea, setIdea] = useState('');
+  const { current } = useStartup();
+  const [idea, setIdea] = useState(current?.idea?.text ?? '');
   const [result, setResult] = useState<CompetitorIntelligenceResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   async function analyze(): Promise<void> {
+    if (!current) return;
     setLoading(true);
     setError('');
     try {
-      setResult(await api<CompetitorIntelligenceResult>('/competitor/analyze', { idea }));
+      setResult(
+        await api<CompetitorIntelligenceResult>(`/startups/${current.id}/competitor/analyze`, {
+          body: { idea },
+        }),
+      );
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

@@ -35,7 +35,7 @@ export function MvpPlanner() {
     setLoading(true);
     setError('');
     try {
-      setResult(await api<MvpPlan>('/mvp/plan', { idea }));
+      setResult(await api<MvpPlan>('/mvp/plan', { body: { idea } }));
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

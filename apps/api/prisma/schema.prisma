@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  startups     Startup[]
+  createdAt    DateTime  @default(now())
+}
+
+model Startup {
+  id          String       @id @default(cuid())
+  name        String
+  stage       String       @default("idea")
+  ownerId     String
+  owner       User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  idea        Idea?
+  finances    Finance[]
+  competitors Competitor[]
+  team        TeamMember[]
+  activities  Activity[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Idea {
+  id        String   @id @default(cuid())
+  startupId String   @unique
+  startup   Startup  @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  text      String
+  result    String
+  updatedAt DateTime @updatedAt
+}
+
+model Finance {
+  id        String   @id @default(cuid())
+  startupId String
+  startup   Startup  @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  input     String
+  result    String
+  updatedAt DateTime @updatedAt
+}
+
+model Competitor {
+  id        String   @id @default(cuid())
+  startupId String
+  startup   Startup  @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  name      String
+  pricing   Int
+  features  String
+  target    String
+  weakness  String
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  startupId String
+  startup   Startup  @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  name      String
+  role      String
+  email     String
+  joinedAt  DateTime @default(now())
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  startupId String
+  startup   Startup  @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  action    String
+  detail    String?
+  createdAt DateTime @default(now())
+}

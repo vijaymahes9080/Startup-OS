@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { IdeaValidationResult } from '@startup-os/shared';
 import { api } from '@/lib/utils';
+import { useStartup } from '@/lib/startup';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -25,17 +26,22 @@ function Section({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-export function IdeaValidator(): React.JSX.Element {
-  const [idea, setIdea] = useState('');
+export function IdeaValidator() {
+  const { current } = useStartup();
+  const [idea, setIdea] = useState(current?.idea?.text ?? '');
   const [result, setResult] = useState<IdeaValidationResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   async function validate(): Promise<void> {
+    if (!current) return;
     setLoading(true);
     setError('');
     try {
-      setResult(await api<IdeaValidationResult>('/idea/validate', { idea }));
+      setResult(await api<IdeaValidationResult>(`/startups/${current.id}/idea`, {
+        method: 'PUT',
+        body: { idea },
+      }));
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

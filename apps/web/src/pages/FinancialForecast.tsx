@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FinanceInput, FinancialForecastResult } from '@startup-os/shared';
 import { api } from '@/lib/utils';
+import { useStartup } from '@/lib/startup';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -44,6 +45,7 @@ const inr = new Intl.NumberFormat('en-IN', {
 });
 
 export function FinancialForecast() {
+  const { current } = useStartup();
   const [input, setInput] = useState<FinanceInput>(defaultInput);
   const [result, setResult] = useState<FinancialForecastResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -54,10 +56,16 @@ export function FinancialForecast() {
   }
 
   async function forecast(): Promise<void> {
+    if (!current) return;
     setLoading(true);
     setError('');
     try {
-      setResult(await api<FinancialForecastResult>('/finance/forecast', input));
+      setResult(
+        await api<FinancialForecastResult>(`/startups/${current.id}/finance`, {
+          method: 'PUT',
+          body: input,
+        }),
+      );
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

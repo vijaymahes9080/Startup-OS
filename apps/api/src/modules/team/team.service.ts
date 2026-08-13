@@ -1,24 +1,40 @@
-import { Injectable } from '@nestjs/common';
-import type { CreateTeamMemberInput, TeamMember } from '@startup-os/shared';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../../common/prisma.service.js';
+import type { CreateTeamMemberInput, TeamMember, TeamRole } from '@startup-os/shared';
 
 @Injectable()
 export class TeamService {
-  private readonly members: TeamMember[] = [];
+  constructor(private readonly prisma: PrismaService) {}
 
-  list(startupId: string): TeamMember[] {
-    return this.members.filter((m) => m.startupId === startupId);
+  async list(startupId: string, ownerId: string): Promise<TeamMember[]> {
+    await this.assertOwned(startupId, ownerId);
+    const rows = await this.prisma.teamMember.findMany({ where: { startupId } });
+    return rows.map((row) => ({ ...row, role: row.role as TeamRole, joinedAt: row.joinedAt.toISOString() }));
   }
 
-  create(input: CreateTeamMemberInput): TeamMember {
-    const member: TeamMember = {
-      id: `member_${this.members.length + 1}`,
-      startupId: input.startupId,
-      name: input.name,
-      role: input.role,
-      email: input.email,
-      joinedAt: new Date().toISOString(),
+  async create(input: CreateTeamMemberInput, ownerId: string): Promise<TeamMember> {
+    await this.assertOwned(input.startupId, ownerId);
+    const row = await this.prisma.teamMember.create({
+      data: {
+        startupId: input.startupId,
+        name: input.name,
+        role: input.role,
+        email: input.email,
+      },
+    });
+    return {
+      ...row,
+      role: row.role as TeamRole,
+      joinedAt: row.joinedAt.toISOString(),
     };
-    this.members.push(member);
-    return member;
+  }
+
+  private async assertOwned(startupId: string, ownerId: string): Promise<void> {
+    const startup = await this.prisma.startup.findFirst({
+      where: { id: startupId, ownerId },
+    });
+    if (!startup) {
+      throw new NotFoundException('Startup not found');
+    }
   }
 }

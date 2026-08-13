@@ -1,18 +1,19 @@
 import { useEffect, useState } from 'react';
 import type { CreateTeamMemberInput, TeamMember } from '@startup-os/shared';
 import { api } from '@/lib/utils';
+import { useStartup } from '@/lib/startup';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 
-const STARTUP_ID = 'startup_1';
-
 export function Team() {
+  const { current } = useStartup();
+  const startupId = current?.id ?? '';
   const [members, setMembers] = useState<TeamMember[]>([]);
   const [form, setForm] = useState<CreateTeamMemberInput>({
-    startupId: STARTUP_ID,
+    startupId,
     name: '',
     role: 'other',
     email: '',
@@ -20,8 +21,9 @@ export function Team() {
   const [error, setError] = useState('');
 
   async function load(): Promise<void> {
+    if (!startupId) return;
     try {
-      setMembers(await api<TeamMember[]>(`/team/${STARTUP_ID}/members`));
+      setMembers(await api<TeamMember[]>(`/team/${startupId}/members`));
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
@@ -29,13 +31,13 @@ export function Team() {
 
   useEffect(() => {
     void load();
-  }, []);
+  }, [startupId]);
 
   async function add(): Promise<void> {
     if (!form.name.trim() || !form.email.trim()) return;
     try {
-      await api<TeamMember>('/team/members', form);
-      setForm({ ...form, name: '', email: '' });
+      await api<TeamMember>('/team/members', { body: { ...form, startupId } });
+      setForm({ startupId, name: '', role: 'other', email: '' });
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));

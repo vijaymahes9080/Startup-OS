@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { HealthDimension, HealthScore } from '@startup-os/shared';
 import { api } from '@/lib/utils';
+import { useStartup } from '@/lib/startup';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -18,15 +19,17 @@ const order: HealthDimension[] = [
 ];
 
 export function HealthScore() {
+  const { current } = useStartup();
   const [result, setResult] = useState<HealthScore | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   async function load(): Promise<void> {
+    if (!current) return;
     setLoading(true);
     setError('');
     try {
-      setResult(await api<HealthScore>('/intelligence/health', { startupId: 'startup_1' }));
+      setResult(await api<HealthScore>(`/startups/${current.id}/health`));
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -36,7 +39,7 @@ export function HealthScore() {
 
   useEffect(() => {
     void load();
-  }, []);
+  }, [current?.id]);
 
   return (
     <div className="space-y-6">
